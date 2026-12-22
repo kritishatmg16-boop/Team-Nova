@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b2b">
+  <meta name="description" content="FloodBridge climate intelligence and resilience platform.">
+  <title>FloodBridge | Climate Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#overview">
+    <span class="brand-mark">FB</span>
+    <span>
+      FLOOD<span class="brand-light">BRIDGE</span>
+      <small>CLIMATE INTELLIGENCE & RESILIENCE</small>
+    </span>
+  </a>
+
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#climate">Climate</a>
+    <a href="#assistant">AI Guidance</a>
+    <a href="#preparedness">Preparedness</a>
+  </nav>
+
+  <span class="global-tag">GLOBAL · NEPAL FIRST</span>
+</header>
+
+<main class="shell" id="overview">
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">
+        UNDERSTAND · ANTICIPATE · RESPOND · ADAPT
+      </p>
+
+      <h1>
+        Climate intelligence
+        <em>that leads to action.</em>
+      </h1>
+
+      <p class="hero-copy">
+        Understand local environmental conditions,
+        explore possible risks and find practical
+        preparedness guidance.
+      </p>
+    </div>
+
+    <div class="hero-note">
+      <span>⌖</span>
+      <div>
+        <b>Starting location</b>
+        <span>Kathmandu, Nepal</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="location-bar">
+    <div class="location-label">
+      <span>⌖</span>
+      <div>
+        <b id="place-name">Kathmandu, Nepal</b>
+        <small id="coordinates">
+          27.7172° N · 85.3240° E
+        </small>
+      </div>
+    </div>
+
+    <form id="search-form" class="search-form">
+      <input
+        id="location-input"
+        type="search"
+        placeholder="Search a city or place worldwide"
+        required
+      >
+      <button type="submit">Search location</button>
+    </form>
+  </section>
+
+  <p id="search-message"></p>
+
+  <section id="climate">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">LIVE CONDITIONS</p>
+        <h2>Environmental overview</h2>
+      </div>
+
+      <span id="updated">Connecting to data source...</span>
+    </div>
+
+    <div id="error" class="alert hidden"></div>
+
+    <div class="metrics">
+
+      <article class="metric-card weather-card">
+        <div class="metric-top">
+          <span>WEATHER NOW</span>
+          <span>☀</span>
+        </div>
+
+        <div class="metric-value" id="temperature">--°</div>
+        <p id="weather-description">Waiting for data</p>
+
+        <div class="metric-foot">
+          <span>Feels like</span>
+          <b id="feels-like">--°</b>
+        </div>
+
+        <div class="metric-foot">
+          <span>Humidity</span>
+          <b id="humidity">--%</b>
+        </div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>US AIR QUALITY INDEX</span>
+          <span>◌</span>
+        </div>
+
+        <div class="metric-value" id="aqi">--</div>
+        <p id="aqi-label">Air quality unavailable</p>
+
+        <div class="metric-foot">
+          <span>PM2.5</span>
+          <b id="pm25">-- µg/m³</b>
+        </div>
+
+        <div class="metric-foot">
+          <span>PM10</span>
+          <b id="pm10">-- µg/m³</b>
+        </div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>RAINFALL NOW</span>
+          <span>⌁</span>
+        </div>
+
+        <div class="metric-value">
+          <span id="rain">--</span>
+          <small>mm</small>
+        </div>
+
+        <p>Current precipitation</p>
+
+        <div class="metric-foot">
+          <span>Wind speed</span>
+          <b id="wind">-- km/h</b>
+        </div>
+
+        <div class="metric-foot">
+          <span>Rain next 5 days</span>
+          <b id="rain-total">-- mm</b>
+        </div>
+      </article>
+
+    </div>
+
+  </section>
+
+  <section class="content-grid">
+
+    <article class="panel">
+      <p class="eyebrow">LOOK AHEAD</p>
+      <h2>5-day forecast</h2>
+
+      <div id="forecast">
+        Loading forecast...
+      </div>
+    </article>
+
+    <article class="panel" id="assistant">
+      <p class="eyebrow">EXPLAINED, NOT EXAGGERATED</p>
+      <h2>Climate guidance</h2>
+
+      <div class="insight-body">
+        <span class="insight-symbol">✳</span>
+
+        <div>
+          <h3 id="insight-title">
+            Checking available conditions
+          </h3>
+
+          <p id="insight-text">
+            FloodBridge is retrieving provider data
+            before preparing a transparent summary.
+          </p>
+        </div>
+      </div>
+
+      <p class="method-note">
+        This prototype uses transparent rules,
+        not a generative AI model or a validated
+        hazard forecast.
+      </p>
+    </article>
+
+  </section>
+
+  <section id="preparedness">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">BE READY, NOT ALARMED</p>
+        <h2>Preparedness essentials</h2>
+      </div>
+    </div>
+
+    <div class="guide-grid">
+
+      <article class="guide-card">
+        <span class="guide-icon">≈</span>
+        <h3>Flooding</h3>
+        <p>
+          Know local evacuation routes, protect
+          essential documents and never walk or
+          drive through floodwater.
+        </p>
+        <a href="https://www.ready.gov/floods" target="_blank">
+          Official preparedness guide ↗
+        </a>
+      </article>
+
+      <article class="guide-card">
+        <span class="guide-icon">⌁</span>
+        <h3>Landslides</h3>
+        <p>
+          Watch for official warnings and unusual
+          ground changes. Move away from active
+          slide areas.
+        </p>
+        <a href="https://www.ready.gov/landslides-debris-flow" target="_blank">
+          Safety guidance ↗
+        </a>
+      </article>
+
+      <article class="guide-card">
+        <span class="guide-icon">☼</span>
+        <h3>Extreme heat</h3>
+        <p>
+          Reduce strenuous outdoor activity
+          during peak heat and drink water.
+        </p>
+        <a href="https://www.ready.gov/heat" target="_blank">
+          Heat safety guide ↗
+        </a>
+      </article>
+
+      <article class="guide-card">
+        <span class="guide-icon">◎</span>
+        <h3>Air pollution</h3>
+        <p>
+          Check trusted local air-quality advice
+          and reduce outdoor exertion when
+          pollution is high.
+        </p>
+        <a href="https://www.who.int/health-topics/air-pollution" target="_blank">
+          WHO air pollution ↗
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="disclaimer">
+    <b>Important safety notice</b>
+    <p>
+      FloodBridge is an educational prototype,
+      not an official alerting or emergency
+      dispatch service. Weather and air-quality
+      data may be delayed or unavailable.
+      Its guidance does not predict floods
+      or landslides. Follow official warnings.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <span>FLOODBRIDGE v0.2</span>
+  <span>Built for climate awareness and community resilience.</span>
+  <a href="https://open-meteo.com/" target="_blank">
+    Weather data: Open-Meteo ↗
+  </a>
+</footer>
+
+</body>
+</html>
